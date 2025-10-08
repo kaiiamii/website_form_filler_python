@@ -19,10 +19,10 @@ def fill_modal_field(driver, field_locator, value, by=By.ID):
             time.sleep(0.3)
             field.clear()
             field.send_keys(value)
-            print(f"✔ Поле {field_locator} заполнено: '{value}'")
+            print(f"Поле {field_locator} заполнено: '{value}'")
             return True
         except Exception as e:
-            print(f"⚠ Попытка {4 - attempts}: Не удалось заполнить поле {field_locator}. Ошибка: {str(e)}")
+            print(f"Попытка {4 - attempts}: Не удалось заполнить поле {field_locator}. Ошибка: {str(e)}")
             attempts -= 1
             time.sleep(1)
     return False
@@ -49,10 +49,10 @@ def fill_field(field_num, value):
             time.sleep(0.5)
             field.clear()
             field.send_keys(value)
-            print(f"✔ Поле {field_num} заполнено: '{value}'")
+            print(f"Поле {field_num} заполнено: '{value}'")
             return True
         except Exception as e:
-            print(f"⚠ Попытка {4 - attempts}: Не удалось заполнить поле {field_num}")
+            print(f"Попытка {4 - attempts}: Не удалось заполнить поле {field_num}")
             attempts -= 1
             time.sleep(1)
             return False
@@ -163,7 +163,7 @@ for iter in range(len(input_data) - 1):
             WebDriverWait(driver, 10).until(
                 EC.invisibility_of_element_located((By.CLASS_NAME, "modal-content"))
             )
-            print("✅ Форма успешно отправлена")
+            print("Форма успешно отправлена")
 
         except Exception as e:
             print(f"Ошибка при работе с модальным окном: {str(e)}")
@@ -175,7 +175,7 @@ for iter in range(len(input_data) - 1):
     finally:
         driver.quit()
 
-# Настройка Selenium (исправленная часть)
+# Настройка Selenium
 service = Service()  # Создаем объект Service
 driver = webdriver.Chrome(service=service)  # Передаем service вместо executable_path
 try:
@@ -266,7 +266,7 @@ try:
             WebDriverWait(driver, 10).until(
                 EC.invisibility_of_element_located((By.CLASS_NAME, "modal-content"))
             )
-            print("✅ Форма успешно отправлена")
+            print("Форма успешно отправлена")
 
         except Exception as e:
             print(f"Ошибка при работе с модальным окном: {str(e)}")
@@ -281,4 +281,5 @@ try:
 except Exception as e:
     print(f"Ошибка: {str(e)}")
 finally:
+
     driver.quit()
